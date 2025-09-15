@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThingSpeak Data Display</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+<center>
+<h2>WILD ANIMAL MONITORING</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>LAT</th>
+            <th>LONG</th>
+            <th>STATUS</th>            <!-- Add more columns as needed -->
+        </tr>
+    </thead>
+    <tbody id="data-table-body">
+        <!-- Data will be populated here using JavaScript -->
+    </tbody>
+</table>
+<button onclick="location.href='https://www.dropbox.com/scl/fo/7jxmhicybd52gz76jymwr/AJ5-DCZ8SdqgBJtSKR9HIME?rlkey=ugokk2e2ebc9338zxf297t0om&st=nzym0b3q&dl=0'" type="button">
+         CLICK HERE TO VIEW DATABASE</button>
+
+
+<script>
+    // Replace these values with your ThingSpeak channel details
+    const channelID = '549041';
+    const apiKey = 'HJ35Q3DUBSKDELKV';
+
+    // ThingSpeak API URL
+    const apiUrl = `https://api.thingspeak.com/channels/${channelID}/feeds.json?api_key=${apiKey}&results=1`;
+
+    // Function to fetch data from ThingSpeak and populate the table
+    function fetchData() {
+        $.getJSON(apiUrl, function (data) {
+            console.log('Retrieved data:', data);
+
+            // Clear existing data
+            $('#data-table-body').empty();
+
+            // Display only the latest entry
+            const latestEntry = data.feeds[0];
+            if (latestEntry) {
+                const row = `<tr>
+                                <td>${latestEntry.field1}</td>
+                                <td>${latestEntry.field2}</td>
+                                <td>${latestEntry.field3}</td>                                <!-- Add more columns as needed -->
+                             </tr>`;
+                $('#data-table-body').append(row);
+            }
+        });
+    }
+
+    // Fetch data initially and set an interval to update regularly (e.g., every 5 minutes)
+    fetchData();
+    setInterval(fetchData, 3000); // 300000 milliseconds = 5 minutes
+</script>
+</center>
+</body>
+</html>
